@@ -12,38 +12,38 @@ export async function seed() {
       platform: "PC",
       efootballCode: await hashPassword("CODE1234"),
     });
-    console.log("Admin user created");
+    console.log("Admin créé");
 
     const organizer = await storage.createUser({
       username: "organizer",
       password: await hashPassword("org123"),
-      role: "organizer",
+      role: "organisateur",
       platform: "PlayStation",
       efootballCode: await hashPassword("ORGCODE"),
     });
-    console.log("Organizer created");
+    console.log("Organisateur créé");
 
     const player1 = await storage.createUser({
       username: "player1",
       password: await hashPassword("player123"),
-      role: "player",
+      role: "joueur",
       platform: "Xbox",
       efootballCode: await hashPassword("P1CODE"),
     });
-    console.log("Player 1 created");
+    console.log("Joueur 1 créé");
     
-    // Create a championship
+    // Créer un championnat
     const champ = await storage.createChampionship({
-      name: "eLiga Season 1",
-      description: "First official season",
-      type: "round-robin",
+      name: "eLiga Saison 1",
+      description: "Première saison officielle",
+      type: "championnat",
       status: "preparation",
       maxPlayers: 16,
       organizerId: organizer.id,
       inviteCode: "ELIGA001",
       isPublic: true,
     });
-    console.log("Championship created");
+    console.log("Championnat créé");
   }
 }
 
