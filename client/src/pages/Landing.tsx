@@ -15,8 +15,8 @@ import { Trophy, Gamepad2, Shield } from "lucide-react";
 
 // Schema for login
 const loginSchema = z.object({
-  username: z.string().min(1, "Username is required"),
-  password: z.string().min(1, "Password is required"),
+  username: z.string().min(1, "Le nom d'utilisateur est requis"),
+  password: z.string().min(1, "Le mot de passe est requis"),
 });
 
 export default function Landing() {
@@ -41,7 +41,7 @@ export default function Landing() {
     defaultValues: {
       username: "",
       password: "",
-      role: "player",
+      role: "joueur",
       platform: "PlayStation",
       team: "",
       efootballCode: "",
@@ -78,7 +78,7 @@ export default function Landing() {
               eLIGA
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground font-light tracking-wide">
-              The premium platform for <span className="text-primary font-medium">eFootball</span> championships.
+              La plateforme premium pour les championnats <span className="text-primary font-medium">eFootball</span>.
             </p>
           </motion.div>
 
@@ -93,8 +93,8 @@ export default function Landing() {
                 <Trophy className="w-6 h-6" />
               </div>
               <div className="text-left">
-                <h3 className="font-semibold text-white">Pro Tournaments</h3>
-                <p className="text-sm text-muted-foreground">Automated fixtures & standings</p>
+                <h3 className="font-semibold text-white">Tournois Pro</h3>
+                <p className="text-sm text-muted-foreground">Calendriers & classements automatisés</p>
               </div>
             </div>
             
@@ -103,8 +103,8 @@ export default function Landing() {
                 <Shield className="w-6 h-6" />
               </div>
               <div className="text-left">
-                <h3 className="font-semibold text-white">Secure Platform</h3>
-                <p className="text-sm text-muted-foreground">Encrypted player data & codes</p>
+                <h3 className="font-semibold text-white">Plateforme Sécurisée</h3>
+                <p className="text-sm text-muted-foreground">Données & codes joueurs cryptés</p>
               </div>
             </div>
           </motion.div>
@@ -119,10 +119,10 @@ export default function Landing() {
           <Card className="glass-card w-full max-w-md mx-auto">
             <CardHeader>
               <CardTitle className="text-2xl text-center font-display tracking-wider">
-                {isLogin ? "Player Login" : "Join the League"}
+                {isLogin ? "Connexion Joueur" : "Rejoindre la Ligue"}
               </CardTitle>
               <CardDescription className="text-center">
-                {isLogin ? "Enter your credentials to access the arena" : "Create your profile to start competing"}
+                {isLogin ? "Entrez vos identifiants pour accéder à l'arène" : "Créez votre profil pour commencer à concourir"}
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -134,7 +134,7 @@ export default function Landing() {
                       name="username"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Username</FormLabel>
+                          <FormLabel>Nom d'utilisateur</FormLabel>
                           <FormControl>
                             <Input placeholder="ProPlayer123" {...field} className="bg-background/50" />
                           </FormControl>
@@ -147,7 +147,7 @@ export default function Landing() {
                       name="password"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Password</FormLabel>
+                          <FormLabel>Mot de passe</FormLabel>
                           <FormControl>
                             <Input type="password" placeholder="••••••••" {...field} className="bg-background/50" />
                           </FormControl>
@@ -160,7 +160,7 @@ export default function Landing() {
                       className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-bold tracking-wide"
                       disabled={loginMutation.isPending}
                     >
-                      {loginMutation.isPending ? "Authenticating..." : "LOGIN"}
+                      {loginMutation.isPending ? "Authentification..." : "CONNEXION"}
                     </Button>
                   </form>
                 </Form>
@@ -173,7 +173,7 @@ export default function Landing() {
                         name="username"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Username</FormLabel>
+                            <FormLabel>Nom d'utilisateur</FormLabel>
                             <FormControl>
                               <Input placeholder="Username" {...field} className="bg-background/50" />
                             </FormControl>
@@ -186,11 +186,11 @@ export default function Landing() {
                         name="platform"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Platform</FormLabel>
+                            <FormLabel>Plateforme</FormLabel>
                             <Select onValueChange={field.onChange} defaultValue={field.value}>
                               <FormControl>
                                 <SelectTrigger className="bg-background/50">
-                                  <SelectValue placeholder="Select" />
+                                  <SelectValue placeholder="Sélectionner" />
                                 </SelectTrigger>
                               </FormControl>
                               <SelectContent>
@@ -210,7 +210,7 @@ export default function Landing() {
                       name="password"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Password</FormLabel>
+                          <FormLabel>Mot de passe</FormLabel>
                           <FormControl>
                             <Input type="password" placeholder="••••••••" {...field} className="bg-background/50" />
                           </FormControl>
@@ -224,9 +224,9 @@ export default function Landing() {
                       name="team"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Preferred Team</FormLabel>
+                          <FormLabel>Équipe Préférée</FormLabel>
                           <FormControl>
-                            <Input placeholder="e.g. Manchester City" {...field} className="bg-background/50" />
+                            <Input placeholder="ex. Manchester City" {...field} className="bg-background/50" />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -238,7 +238,7 @@ export default function Landing() {
                       name="efootballCode"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>eFootball Code (Private)</FormLabel>
+                          <FormLabel>Code eFootball (Privé)</FormLabel>
                           <FormControl>
                             <Input placeholder="000-000-000" {...field} className="bg-background/50" />
                           </FormControl>
@@ -252,7 +252,7 @@ export default function Landing() {
                       className="w-full bg-secondary text-white hover:bg-secondary/90 font-bold tracking-wide"
                       disabled={registerMutation.isPending}
                     >
-                      {registerMutation.isPending ? "Creating..." : "REGISTER"}
+                      {registerMutation.isPending ? "Création..." : "S'INSCRIRE"}
                     </Button>
                   </form>
                 </Form>
@@ -264,7 +264,7 @@ export default function Landing() {
                 className="w-full text-muted-foreground hover:text-white"
                 onClick={() => setIsLogin(!isLogin)}
               >
-                {isLogin ? "Need an account? Register" : "Already have an account? Login"}
+                {isLogin ? "Pas de compte ? S'inscrire" : "Déjà un compte ? Se connecter"}
               </Button>
             </CardFooter>
           </Card>

@@ -19,30 +19,30 @@ export default function Dashboard() {
     );
   }
 
-  const activeChampionships = championships?.filter(c => c.status === "active") || [];
-  const otherChampionships = championships?.filter(c => c.status !== "active") || [];
+  const activeChampionships = championships?.filter(c => c.status === "en_cours") || [];
+  const otherChampionships = championships?.filter(c => c.status !== "en_cours") || [];
 
   return (
     <div className="space-y-8 pb-12">
       {/* Header Section */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-white/5 pb-8">
         <div>
-          <h1 className="text-4xl font-display font-bold text-white mb-2">My Dashboard</h1>
+          <h1 className="text-4xl font-display font-bold text-white mb-2">Mon Tableau de Bord</h1>
           <p className="text-muted-foreground text-lg">
-            Welcome back, <span className="text-primary font-semibold">{user?.username}</span>. Ready to compete?
+            Bon retour, <span className="text-primary font-semibold">{user?.username}</span>. Prêt à concourir ?
           </p>
         </div>
         <div className="flex gap-4">
           <Link href="/join">
             <Button variant="outline" className="gap-2 border-primary/20 hover:border-primary text-primary hover:text-primary hover:bg-primary/10">
               <Users className="w-4 h-4" />
-              Join League
+              Rejoindre une Ligue
             </Button>
           </Link>
           <Link href="/create">
             <Button className="gap-2 bg-primary text-primary-foreground hover:bg-primary/90">
               <Plus className="w-4 h-4" />
-              Create League
+              Créer une Ligue
             </Button>
           </Link>
         </div>
@@ -52,7 +52,7 @@ export default function Dashboard() {
       <section className="space-y-4">
         <div className="flex items-center gap-2 mb-6">
           <div className="w-1 h-6 bg-primary rounded-full" />
-          <h2 className="text-2xl font-display font-semibold">Active Tournaments</h2>
+          <h2 className="text-2xl font-display font-semibold">Tournois en cours</h2>
         </div>
 
         {activeChampionships.length === 0 ? (
@@ -61,12 +61,12 @@ export default function Dashboard() {
               <div className="p-4 rounded-full bg-muted mb-4">
                 <Calendar className="w-8 h-8 text-muted-foreground" />
               </div>
-              <h3 className="text-xl font-semibold mb-2">No active tournaments</h3>
+              <h3 className="text-xl font-semibold mb-2">Aucun tournoi actif</h3>
               <p className="text-muted-foreground mb-6 max-w-sm">
-                You aren't participating in any active tournaments right now. Join one or create your own!
+                Vous ne participez à aucun tournoi actif pour le moment. Rejoignez-en un ou créez le vôtre !
               </p>
               <Link href="/create">
-                <Button>Get Started</Button>
+                <Button>Commencer</Button>
               </Link>
             </CardContent>
           </Card>
@@ -84,7 +84,7 @@ export default function Dashboard() {
                     <CardHeader>
                       <div className="flex justify-between items-start mb-2">
                         <Badge variant="outline" className="bg-primary/10 text-primary border-primary/20 uppercase text-[10px] tracking-wider">
-                          Active
+                          Actif
                         </Badge>
                         <Badge variant="secondary" className="bg-secondary/10 text-secondary border-secondary/20">
                           {champ.type}
@@ -94,20 +94,20 @@ export default function Dashboard() {
                         {champ.name}
                       </CardTitle>
                       <CardDescription className="line-clamp-2">
-                        {champ.description || "No description provided."}
+                        {champ.description || "Aucune description fournie."}
                       </CardDescription>
                     </CardHeader>
                     <CardContent className="flex-grow">
                       <div className="flex items-center gap-4 text-sm text-muted-foreground">
                         <div className="flex items-center gap-1">
                           <Users className="w-4 h-4" />
-                          <span>{champ.maxPlayers} Players</span>
+                          <span>{champ.maxPlayers} Joueurs</span>
                         </div>
                       </div>
                     </CardContent>
                     <CardFooter className="border-t border-white/5 pt-4">
                       <div className="w-full flex justify-between items-center text-sm font-medium text-primary">
-                        <span>View Standings</span>
+                        <span>Voir le Classement</span>
                         <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                       </div>
                     </CardFooter>
@@ -124,7 +124,7 @@ export default function Dashboard() {
         <section className="space-y-4 pt-8">
           <div className="flex items-center gap-2 mb-6">
             <div className="w-1 h-6 bg-muted rounded-full" />
-            <h2 className="text-2xl font-display font-semibold text-muted-foreground">Other Tournaments</h2>
+            <h2 className="text-2xl font-display font-semibold text-muted-foreground">Autres Tournois</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -133,15 +133,15 @@ export default function Dashboard() {
                 <Card className="h-full bg-card/40 border-white/5 hover:bg-card/60 transition-colors cursor-pointer opacity-80 hover:opacity-100">
                   <CardHeader className="pb-3">
                     <div className="flex justify-between mb-2">
-                      <Badge variant="outline" className={champ.status === "completed" ? "text-muted-foreground" : "text-yellow-500 border-yellow-500/30 bg-yellow-500/10"}>
-                        {champ.status}
+                      <Badge variant="outline" className={champ.status === "termine" ? "text-muted-foreground" : "text-yellow-500 border-yellow-500/30 bg-yellow-500/10"}>
+                        {champ.status.replace('_', ' ')}
                       </Badge>
                     </div>
                     <CardTitle className="text-lg">{champ.name}</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <p className="text-sm text-muted-foreground">
-                      {new Date(champ.createdAt!).toLocaleDateString()}
+                      {new Date(champ.createdAt!).toLocaleDateString('fr-FR')}
                     </p>
                   </CardContent>
                 </Card>

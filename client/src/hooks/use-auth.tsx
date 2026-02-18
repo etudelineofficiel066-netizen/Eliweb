@@ -28,7 +28,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     queryFn: async () => {
       const res = await fetch("/api/user");
       if (res.status === 401) return null;
-      if (!res.ok) throw new Error("Failed to fetch user");
+      if (!res.ok) throw new Error("Échec de la récupération de l'utilisateur");
       return await res.json();
     },
     retry: false,
@@ -43,49 +43,37 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       });
       if (!res.ok) {
         const data = await res.json();
-        throw new Error(data.message || "Login failed");
+        throw new Error(data.message || "Échec de la connexion");
       }
       return await res.json();
     },
     onSuccess: (user: User) => {
       refetch();
-      toast({ title: "Welcome back!", description: `Logged in as ${user.username}` });
+      toast({ title: "Bon retour !", description: `Connecté en tant que ${user.username}` });
     },
     onError: (error: Error) => {
-      toast({ title: "Login failed", description: error.message, variant: "destructive" });
+      toast({ title: "Échec de la connexion", description: error.message, variant: "destructive" });
     },
   });
 
   const registerMutation = useMutation({
     mutationFn: async (newUser: InsertUser) => {
-      // Validate with Zod before sending, although frontend form should handle this
-      const validated = insertUserSchema.parse(newUser);
-      
       const res = await fetch("/api/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(validated),
+        body: JSON.stringify(newUser),
       });
       if (!res.ok) {
         const data = await res.json();
-        throw new Error(data.message || "Registration failed");
+        throw new Error(data.message || "Échec de l'inscription");
       }
       return await res.json();
     },
     onSuccess: () => {
-      // Automatically login after register usually, or redirect to login. 
-      // The backend register endpoint might handle session creation or not.
-      // Assuming it creates a user but requires login, or we can just log them in immediately.
-      // For now, let's ask them to login to be safe, or if the backend sets the cookie on register.
-      // If the backend sets the cookie (passport usually does with req.login), we refetch.
-      // Let's assume standard passport-local registration logic which often doesn't auto-login unless explicitly coded.
-      // But for better UX, let's try to login immediately with the credentials provided if needed, 
-      // OR just refetch user if the backend logs them in automatically.
-      // We'll trigger a login manually for simplicity in the UI component or just let the user login.
-      toast({ title: "Account created!", description: "Please log in with your new account." });
+      toast({ title: "Compte créé !", description: "Veuillez vous connecter avec votre nouveau compte." });
     },
     onError: (error: Error) => {
-      toast({ title: "Registration failed", description: error.message, variant: "destructive" });
+      toast({ title: "Échec de l'inscription", description: error.message, variant: "destructive" });
     },
   });
 
@@ -95,7 +83,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     },
     onSuccess: () => {
       refetch();
-      toast({ title: "Logged out", description: "See you next time!" });
+      toast({ title: "Déconnecté", description: "À la prochaine !" });
     },
   });
 
@@ -118,7 +106,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 export function useAuth() {
   const context = useContext(AuthContext);
   if (!context) {
-    throw new Error("useAuth must be used within an AuthProvider");
+    throw new Error("useAuth doit être utilisé au sein d'un AuthProvider");
   }
   return context;
 }

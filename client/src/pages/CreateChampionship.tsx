@@ -21,7 +21,7 @@ export default function CreateChampionship() {
     defaultValues: {
       name: "",
       description: "",
-      type: "round-robin",
+      type: "championnat",
       maxPlayers: 8,
       isPublic: true,
       status: "preparation",
@@ -46,15 +46,15 @@ export default function CreateChampionship() {
           </Button>
         </Link>
         <div>
-          <h1 className="text-3xl font-display font-bold">Create Tournament</h1>
-          <p className="text-muted-foreground">Setup your league settings and invite players</p>
+          <h1 className="text-3xl font-display font-bold">Créer un Tournoi</h1>
+          <p className="text-muted-foreground">Configurez les paramètres de votre ligue et invitez des joueurs</p>
         </div>
       </div>
 
       <Card className="glass-card neon-border border-primary/20">
         <CardHeader>
-          <CardTitle>Tournament Details</CardTitle>
-          <CardDescription>Configure the basic rules for your championship</CardDescription>
+          <CardTitle>Détails du Tournoi</CardTitle>
+          <CardDescription>Configurez les règles de base pour votre championnat</CardDescription>
         </CardHeader>
         <CardContent>
           <Form {...form}>
@@ -64,9 +64,9 @@ export default function CreateChampionship() {
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Tournament Name</FormLabel>
+                    <FormLabel>Nom du Tournoi</FormLabel>
                     <FormControl>
-                      <Input placeholder="e.g. Sunday Pro League Season 1" {...field} className="text-lg bg-background/50" />
+                      <Input placeholder="ex. Sunday Pro League Saison 1" {...field} className="text-lg bg-background/50" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -83,16 +83,16 @@ export default function CreateChampionship() {
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger className="bg-background/50">
-                            <SelectValue placeholder="Select Format" />
+                            <SelectValue placeholder="Sélectionner le format" />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
                           {championshipType.map((t) => (
-                            <SelectItem key={t} value={t} className="capitalize">{t.replace('-', ' ')}</SelectItem>
+                            <SelectItem key={t} value={t} className="capitalize">{t.replace('_', ' ')}</SelectItem>
                           ))}
                         </SelectContent>
                       </Select>
-                      <FormDescription>Round Robin creates a league table where everyone plays everyone.</FormDescription>
+                      <FormDescription>Le format Championnat crée un classement où tout le monde s'affronte.</FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -103,7 +103,7 @@ export default function CreateChampionship() {
                   name="maxPlayers"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Max Players</FormLabel>
+                      <FormLabel>Joueurs Max</FormLabel>
                       <FormControl>
                         <Input 
                           type="number" 
@@ -125,10 +125,10 @@ export default function CreateChampionship() {
                 name="description"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Description (Optional)</FormLabel>
+                    <FormLabel>Description (Optionnel)</FormLabel>
                     <FormControl>
                       <Textarea 
-                        placeholder="Rules, prize pool info, or schedule details..." 
+                        placeholder="Règles, récompenses, planning..." 
                         className="min-h-[100px] bg-background/50 resize-none" 
                         {...field} 
                       />
@@ -145,11 +145,11 @@ export default function CreateChampionship() {
                   disabled={isPending}
                 >
                   {isPending ? (
-                    "Creating..."
+                    "Création..."
                   ) : (
                     <span className="flex items-center gap-2">
                       <Rocket className="w-5 h-5" />
-                      Launch Tournament
+                      Lancer le Tournoi
                     </span>
                   )}
                 </Button>

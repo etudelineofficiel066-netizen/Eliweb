@@ -34,7 +34,7 @@ export default function ChampionshipDetails() {
   const standings = players.map(player => {
     let played = 0, won = 0, drawn = 0, lost = 0, gf = 0, ga = 0;
     
-    matches.filter(m => m.status === "completed" && (m.homePlayerId === player.id || m.awayPlayerId === player.id)).forEach(m => {
+    matches.filter(m => m.status === "termine" && (m.homePlayerId === player.id || m.awayPlayerId === player.id)).forEach(m => {
       played++;
       const isHome = m.homePlayerId === player.id;
       const myScore = isHome ? m.scoreHome : m.scoreAway;
@@ -70,10 +70,10 @@ export default function ChampionshipDetails() {
             <div>
               <div className="flex items-center gap-3 mb-2">
                 <Badge variant="outline" className="border-primary/50 text-primary uppercase tracking-widest text-xs">
-                  {championship.status}
+                  {championship.status.replace('_', ' ')}
                 </Badge>
                 <Badge className="bg-white/10 hover:bg-white/20 text-white">
-                  {championship.type}
+                  {championship.type.replace('_', ' ')}
                 </Badge>
               </div>
               <h1 className="text-4xl md:text-5xl font-display font-bold text-white mb-2">{championship.name}</h1>
@@ -86,7 +86,7 @@ export default function ChampionshipDetails() {
                 className="bg-secondary text-white hover:bg-secondary/90 shadow-lg shadow-secondary/20"
               >
                 <Share2 className="w-4 h-4 mr-2" />
-                Invite Players
+                Inviter des Joueurs
               </Button>
             )}
           </div>
@@ -97,18 +97,18 @@ export default function ChampionshipDetails() {
         <TabsList className="bg-card/50 border border-white/5 p-1">
           <TabsTrigger value="standings" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
             <ListOrdered className="w-4 h-4 mr-2" />
-            Standings
+            Classement
           </TabsTrigger>
           <TabsTrigger value="matches" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
             <CalendarDays className="w-4 h-4 mr-2" />
-            Matches
+            Matchs
           </TabsTrigger>
         </TabsList>
 
         <TabsContent value="standings">
           <Card className="glass-card">
             <CardHeader>
-              <CardTitle>League Table</CardTitle>
+              <CardTitle>Classement de la Ligue</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="overflow-x-auto">
@@ -116,12 +116,12 @@ export default function ChampionshipDetails() {
                   <thead>
                     <tr className="border-b border-white/10 text-left text-muted-foreground font-display text-xs uppercase tracking-wider">
                       <th className="py-3 pl-4 w-10">#</th>
-                      <th className="py-3">Player / Team</th>
-                      <th className="py-3 text-center w-12">P</th>
-                      <th className="py-3 text-center w-12 hidden sm:table-cell">W</th>
-                      <th className="py-3 text-center w-12 hidden sm:table-cell">D</th>
-                      <th className="py-3 text-center w-12 hidden sm:table-cell">L</th>
-                      <th className="py-3 text-center w-16 hidden md:table-cell">GD</th>
+                      <th className="py-3">Joueur / Équipe</th>
+                      <th className="py-3 text-center w-12">MJ</th>
+                      <th className="py-3 text-center w-12 hidden sm:table-cell">G</th>
+                      <th className="py-3 text-center w-12 hidden sm:table-cell">N</th>
+                      <th className="py-3 text-center w-12 hidden sm:table-cell">P</th>
+                      <th className="py-3 text-center w-16 hidden md:table-cell">Diff</th>
                       <th className="py-3 pr-4 text-right w-16 font-bold text-white">PTS</th>
                     </tr>
                   </thead>
@@ -131,7 +131,7 @@ export default function ChampionshipDetails() {
                         <td className="py-4 pl-4 font-mono text-muted-foreground">{index + 1}</td>
                         <td className="py-4">
                           <div className="font-semibold text-white">{team.username}</div>
-                          <div className="text-xs text-muted-foreground">{team.team || "No Team"}</div>
+                          <div className="text-xs text-muted-foreground">{team.team || "Sans Équipe"}</div>
                         </td>
                         <td className="py-4 text-center text-white/80">{team.played}</td>
                         <td className="py-4 text-center hidden sm:table-cell text-green-400/80">{team.won}</td>
@@ -152,14 +152,14 @@ export default function ChampionshipDetails() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {matches.length === 0 ? (
               <div className="col-span-full text-center py-12 text-muted-foreground">
-                No matches scheduled yet.
+                Aucun match programmé pour le moment.
               </div>
             ) : (
               matches.map((match) => {
                 const homeUser = players.find(p => p.id === match.homePlayerId);
                 const awayUser = players.find(p => p.id === match.awayPlayerId);
                 const isParticipant = user?.id === match.homePlayerId || user?.id === match.awayPlayerId;
-                const canEdit = (isParticipant || isOrganizer) && match.status !== "completed";
+                const canEdit = (isParticipant || isOrganizer) && match.status !== "termine";
 
                 return (
                   <MatchCard 
@@ -189,7 +189,7 @@ function MatchCard({ match, home, away, canEdit }: { match: Match, home?: User, 
       id: match.id,
       scoreHome: scores.home,
       scoreAway: scores.away,
-      status: "completed"
+      status: "termine"
     });
     setIsOpen(false);
   };
@@ -199,12 +199,12 @@ function MatchCard({ match, home, away, canEdit }: { match: Match, home?: User, 
       <Card className="bg-card/40 border-white/5 hover:bg-card/60 transition-colors">
         <CardContent className="p-4">
           <div className="flex justify-between items-center text-xs text-muted-foreground mb-4 font-mono uppercase tracking-wider">
-            <span>Round {match.round}</span>
+            <span>Journée {match.round}</span>
             <Badge variant="outline" className={`
-              ${match.status === 'completed' ? 'border-green-500/50 text-green-500' : 
-                match.status === 'disputed' ? 'border-red-500/50 text-red-500' : 'border-white/10'}
+              ${match.status === 'termine' ? 'border-green-500/50 text-green-500' : 
+                match.status === 'litige' ? 'border-red-500/50 text-red-500' : 'border-white/10'}
             `}>
-              {match.status}
+              {match.status.replace('_', ' ')}
             </Badge>
           </div>
 
@@ -216,7 +216,7 @@ function MatchCard({ match, home, away, canEdit }: { match: Match, home?: User, 
             
             <div className="mx-2 flex flex-col items-center">
               <div className="bg-background/50 px-3 py-1 rounded text-xl font-display font-bold tracking-widest border border-white/10">
-                {match.status === 'completed' 
+                {match.status === 'termine' 
                   ? `${match.scoreHome} - ${match.scoreAway}` 
                   : "VS"}
               </div>
@@ -232,7 +232,7 @@ function MatchCard({ match, home, away, canEdit }: { match: Match, home?: User, 
             <div className="mt-4 pt-4 border-t border-white/5 text-center">
               <DialogTrigger asChild>
                 <Button variant="outline" size="sm" className="w-full h-8 text-xs border-dashed border-primary/30 text-primary hover:bg-primary/10">
-                  Report Score
+                  Reporter le Score
                 </Button>
               </DialogTrigger>
             </div>
@@ -242,7 +242,7 @@ function MatchCard({ match, home, away, canEdit }: { match: Match, home?: User, 
 
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Report Match Result</DialogTitle>
+          <DialogTitle>Reporter le Résultat du Match</DialogTitle>
         </DialogHeader>
         <div className="flex items-center justify-center gap-6 py-6">
           <div className="text-center">
@@ -268,7 +268,7 @@ function MatchCard({ match, home, away, canEdit }: { match: Match, home?: User, 
           </div>
         </div>
         <Button onClick={handleUpdate} className="w-full bg-primary text-primary-foreground font-bold">
-          Submit Result
+          Soumettre le Résultat
         </Button>
       </DialogContent>
     </Dialog>

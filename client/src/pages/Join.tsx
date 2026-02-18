@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Gamepad2 } from "lucide-react";
 
 const joinSchema = z.object({
-  code: z.string().length(8, "Code must be exactly 8 characters").toUpperCase(),
+  code: z.string().length(8, "Le code doit faire exactement 8 caractères").toUpperCase(),
 });
 
 export default function Join() {
@@ -38,8 +38,8 @@ export default function Join() {
           <div className="w-12 h-12 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-4">
             <Gamepad2 className="w-6 h-6 text-secondary" />
           </div>
-          <CardTitle className="text-2xl font-display uppercase tracking-wider">Join a League</CardTitle>
-          <CardDescription>Enter the 8-character tournament code provided by the organizer.</CardDescription>
+          <CardTitle className="text-2xl font-display uppercase tracking-wider">Rejoindre une Ligue</CardTitle>
+          <CardDescription>Entrez le code de tournoi à 8 caractères fourni par l'organisateur.</CardDescription>
         </CardHeader>
         <CardContent>
           <Form {...form}>
@@ -49,10 +49,10 @@ export default function Join() {
                 name="code"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Tournament Code</FormLabel>
+                    <FormLabel>Code du Tournoi</FormLabel>
                     <FormControl>
                       <Input 
-                        placeholder="e.g. A1B2C3D4" 
+                        placeholder="ex. A1B2C3D4" 
                         {...field} 
                         className="text-center text-2xl tracking-[0.5em] font-mono uppercase bg-background/50 h-14"
                         onChange={(e) => field.onChange(e.target.value.toUpperCase())}
@@ -68,7 +68,7 @@ export default function Join() {
                 className="w-full bg-secondary hover:bg-secondary/90 text-white font-bold h-12"
                 disabled={isPending}
               >
-                {isPending ? "Joining..." : "ENTER TOURNAMENT"}
+                {isPending ? "Rejoint..." : "ENTRER DANS LE TOURNOI"}
               </Button>
             </form>
           </Form>

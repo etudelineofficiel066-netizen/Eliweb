@@ -10,7 +10,7 @@ export function useChampionships() {
     queryKey: [api.championships.list.path],
     queryFn: async () => {
       const res = await fetch(api.championships.list.path);
-      if (!res.ok) throw new Error("Failed to fetch championships");
+      if (!res.ok) throw new Error("Échec de la récupération des championnats");
       return await res.json();
     },
   });
@@ -22,7 +22,7 @@ export function useChampionship(id: number) {
     queryFn: async () => {
       const url = buildUrl(api.championships.get.path, { id });
       const res = await fetch(url);
-      if (!res.ok) throw new Error("Failed to fetch championship details");
+      if (!res.ok) throw new Error("Échec de la récupération des détails du championnat");
       return await res.json();
     },
     enabled: !!id,
@@ -42,16 +42,16 @@ export function useCreateChampionship() {
       });
       if (!res.ok) {
         const error = await res.json();
-        throw new Error(error.message || "Failed to create championship");
+        throw new Error(error.message || "Échec de la création du championnat");
       }
       return await res.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [api.championships.list.path] });
-      toast({ title: "Success", description: "Championship created successfully" });
+      toast({ title: "Succès", description: "Championnat créé avec succès" });
     },
     onError: (error: Error) => {
-      toast({ title: "Error", description: error.message, variant: "destructive" });
+      toast({ title: "Erreur", description: error.message, variant: "destructive" });
     },
   });
 }
@@ -65,12 +65,12 @@ export function useGenerateInvite() {
     mutationFn: async (championshipId: number) => {
       const url = buildUrl(api.championships.generateInvite.path, { id: championshipId });
       const res = await fetch(url, { method: "POST" });
-      if (!res.ok) throw new Error("Failed to generate invite");
+      if (!res.ok) throw new Error("Échec de la génération de l'invitation");
       return await res.json();
     },
     onSuccess: (data) => {
       navigator.clipboard.writeText(data.code);
-      toast({ title: "Invite Code Copied!", description: `Code: ${data.code}` });
+      toast({ title: "Code d'invitation copié !", description: `Code : ${data.code}` });
     },
   });
 }
@@ -88,16 +88,16 @@ export function useJoinByCode() {
       });
       if (!res.ok) {
         const error = await res.json();
-        throw new Error(error.message || "Failed to join championship");
+        throw new Error(error.message || "Échec de l'adhésion au championnat");
       }
       return await res.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [api.championships.list.path] });
-      toast({ title: "Joined!", description: "You have successfully joined the championship." });
+      toast({ title: "Rejoint !", description: "Vous avez rejoint le championnat avec succès." });
     },
     onError: (error: Error) => {
-      toast({ title: "Error", description: error.message, variant: "destructive" });
+      toast({ title: "Erreur", description: error.message, variant: "destructive" });
     },
   });
 }
@@ -109,24 +109,22 @@ export function useUpdateMatch() {
   const { toast } = useToast();
 
   return useMutation({
-    mutationFn: async ({ id, ...data }: { id: number, scoreHome: number, scoreAway: number, status: "scheduled" | "completed" | "disputed" }) => {
+    mutationFn: async ({ id, ...data }: { id: number, scoreHome: number, scoreAway: number, status: "programme" | "termine" | "litige" }) => {
       const url = buildUrl(api.matches.update.path, { id });
       const res = await fetch(url, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-      if (!res.ok) throw new Error("Failed to update match");
+      if (!res.ok) throw new Error("Échec de la mise à jour du match");
       return await res.json();
     },
-    onSuccess: (_, variables) => {
-      // Invalidate the specific championship to refresh standings and match list
-      // We don't have championshipId easily here unless passed, so we might need to be broader or pass it
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [api.championships.get.path] });
-      toast({ title: "Match Updated", description: "Score recorded successfully." });
+      toast({ title: "Match mis à jour", description: "Score enregistré avec succès." });
     },
     onError: () => {
-      toast({ title: "Error", description: "Failed to update match", variant: "destructive" });
+      toast({ title: "Erreur", description: "Échec de la mise à jour du match", variant: "destructive" });
     },
   });
 }

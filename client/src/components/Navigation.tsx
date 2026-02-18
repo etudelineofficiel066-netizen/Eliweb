@@ -47,9 +47,9 @@ export function Navigation() {
 
           {/* Desktop Nav */}
           <div className="hidden md:flex items-center gap-6">
-            <NavItem href="/">Dashboard</NavItem>
-            <NavItem href="/create">Create</NavItem>
-            <NavItem href="/join">Join</NavItem>
+            <NavItem href="/">Tableau de bord</NavItem>
+            <NavItem href="/create">Créer</NavItem>
+            <NavItem href="/join">Rejoindre</NavItem>
             
             <div className="h-6 w-px bg-border/50 mx-2" />
             
@@ -89,13 +89,13 @@ export function Navigation() {
           >
             <div className="px-4 py-6 space-y-4">
               <Link href="/" onClick={() => setIsMobileMenuOpen(false)}>
-                <div className="block py-3 px-4 rounded-lg bg-card/50 text-center font-display uppercase tracking-wider text-sm">Dashboard</div>
+                <div className="block py-3 px-4 rounded-lg bg-card/50 text-center font-display uppercase tracking-wider text-sm">Tableau de bord</div>
               </Link>
               <Link href="/create" onClick={() => setIsMobileMenuOpen(false)}>
-                <div className="block py-3 px-4 rounded-lg bg-card/50 text-center font-display uppercase tracking-wider text-sm">Create Tournament</div>
+                <div className="block py-3 px-4 rounded-lg bg-card/50 text-center font-display uppercase tracking-wider text-sm">Créer un Tournoi</div>
               </Link>
               <Link href="/join" onClick={() => setIsMobileMenuOpen(false)}>
-                <div className="block py-3 px-4 rounded-lg bg-card/50 text-center font-display uppercase tracking-wider text-sm">Join Tournament</div>
+                <div className="block py-3 px-4 rounded-lg bg-card/50 text-center font-display uppercase tracking-wider text-sm">Rejoindre un Tournoi</div>
               </Link>
               <Button 
                 variant="destructive" 
@@ -105,7 +105,7 @@ export function Navigation() {
                   setIsMobileMenuOpen(false);
                 }}
               >
-                Logout
+                Déconnexion
               </Button>
             </div>
           </motion.div>
