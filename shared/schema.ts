@@ -4,21 +4,21 @@ import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
 // === ENUMS ===
-export const userRoles = ["player", "organizer", "admin"] as const;
+export const userRoles = ["joueur", "organisateur", "admin"] as const;
 export const platforms = ["PlayStation", "Xbox", "PC", "Mobile"] as const;
-export const championshipStatus = ["preparation", "active", "completed"] as const;
-export const matchStatus = ["scheduled", "completed", "disputed"] as const;
-export const championshipType = ["round-robin", "pools"] as const;
+export const championshipStatus = ["preparation", "en_cours", "termine"] as const;
+export const matchStatus = ["programme", "termine", "litige"] as const;
+export const championshipType = ["championnat", "poules"] as const;
 
 // === USERS ===
 export const users = pgTable("users", {
   id: serial("id").primaryKey(),
   username: text("username").notNull().unique(),
   password: text("password").notNull(),
-  role: text("role", { enum: userRoles }).default("player").notNull(),
+  role: text("role", { enum: userRoles }).default("joueur").notNull(),
   platform: text("platform", { enum: platforms }).notNull(),
-  team: text("team"), // Preferred team
-  efootballCode: text("efootball_code").notNull(), // Hashed
+  team: text("team"), // Équipe préférée
+  efootballCode: text("efootball_code").notNull(), // Hashé
   createdAt: timestamp("created_at").defaultNow(),
 });
 
@@ -38,7 +38,7 @@ export const championships = pgTable("championships", {
   status: text("status", { enum: championshipStatus }).default("preparation").notNull(),
   maxPlayers: integer("max_players").notNull(),
   organizerId: integer("organizer_id").notNull(),
-  inviteCode: varchar("invite_code", { length: 8 }).unique(), // 8-char code
+  inviteCode: varchar("invite_code", { length: 8 }).unique(), // Code à 8 caractères
   isPublic: boolean("is_public").default(true).notNull(),
   createdAt: timestamp("created_at").defaultNow(),
 });
@@ -77,7 +77,7 @@ export const championshipPlayersRelations = relations(championshipPlayers, ({ on
 export const invitations = pgTable("invitations", {
   id: serial("id").primaryKey(),
   championshipId: integer("championship_id").notNull(),
-  token: text("token").notNull().unique(), // UUID or hash
+  token: text("token").notNull().unique(), // UUID ou hash
   expiresAt: timestamp("expires_at"),
   createdAt: timestamp("created_at").defaultNow(),
 });
@@ -98,7 +98,7 @@ export const matches = pgTable("matches", {
   awayPlayerId: integer("away_player_id").notNull(),
   scoreHome: integer("score_home"),
   scoreAway: integer("score_away"),
-  status: text("status", { enum: matchStatus }).default("scheduled").notNull(),
+  status: text("status", { enum: matchStatus }).default("programme").notNull(),
   playedAt: timestamp("played_at"),
 });
 
@@ -130,8 +130,8 @@ export const insertUserSchema = createInsertSchema(users).omit({
 // Championship
 export const insertChampionshipSchema = createInsertSchema(championships).omit({
   id: true,
-  organizerId: true, // Set from session
-  inviteCode: true, // Generated backend side
+  organizerId: true, // Défini par la session
+  inviteCode: true, // Généré côté backend
   createdAt: true,
 });
 

@@ -19,7 +19,7 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
   app.get(api.championships.get.path, async (req, res) => {
     const id = parseInt(req.params.id);
     const championship = await storage.getChampionship(id);
-    if (!championship) return res.status(404).json({ message: "Championship not found" });
+    if (!championship) return res.status(404).json({ message: "Championnat non trouvé" });
 
     const players = await storage.getChampionshipPlayers(id);
     const matches = await storage.getMatchesByChampionship(id);
@@ -55,7 +55,7 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
       if (err instanceof z.ZodError) {
         return res.status(400).json({ message: err.errors[0].message });
       }
-      res.status(500).json({ message: "Internal Server Error" });
+      res.status(500).json({ message: "Erreur Interne du Serveur" });
     }
   });
 
@@ -65,9 +65,9 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     const championshipId = parseInt(req.params.id);
     const championship = await storage.getChampionship(championshipId);
 
-    if (!championship) return res.status(404).json({ message: "Not found" });
+    if (!championship) return res.status(404).json({ message: "Non trouvé" });
     if (championship.organizerId !== (req.user as any).id) {
-      return res.status(403).json({ message: "Only organizer can generate invites" });
+      return res.status(403).json({ message: "Seul l'organisateur peut générer des invitations" });
     }
 
     const token = randomBytes(16).toString("hex");
@@ -85,15 +85,15 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     const { code } = req.body;
     
     const championship = await storage.getChampionshipByInviteCode(code);
-    if (!championship) return res.status(404).json({ message: "Invalid code" });
+    if (!championship) return res.status(404).json({ message: "Code invalide" });
     
     if (championship.status !== "preparation") {
-      return res.status(400).json({ message: "Championship already started or finished" });
+      return res.status(400).json({ message: "Le championnat a déjà commencé ou est terminé" });
     }
 
     const players = await storage.getChampionshipPlayers(championship.id);
     if (players.length >= championship.maxPlayers) {
-      return res.status(400).json({ message: "Championship is full" });
+      return res.status(400).json({ message: "Le championnat est complet" });
     }
 
     await storage.joinChampionship(championship.id, (req.user as any).id);
@@ -101,7 +101,7 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     // Check if full to auto-start or generate matches? 
     // For now, just join. Organizer starts manually usually.
 
-    res.json({ message: "Joined successfully", championshipId: championship.id });
+    res.json({ message: "Rejoint avec succès", championshipId: championship.id });
   });
 
   // === MATCHES ===
@@ -111,7 +111,7 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     const matchId = parseInt(req.params.id);
     const match = await storage.getMatch(matchId);
     
-    if (!match) return res.status(404).json({ message: "Match not found" });
+    if (!match) return res.status(404).json({ message: "Match non trouvé" });
 
     // Allow players involved or organizer to update?
     // Simplified: Allow players involved to "report" score.
@@ -119,7 +119,7 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     const championship = await storage.getChampionship(match.championshipId);
     
     if (match.homePlayerId !== userId && match.awayPlayerId !== userId && championship?.organizerId !== userId) {
-      return res.status(403).json({ message: "Not authorized to update this match" });
+      return res.status(403).json({ message: "Non autorisé à mettre à jour ce match" });
     }
 
     const input = api.matches.update.input.parse(req.body);

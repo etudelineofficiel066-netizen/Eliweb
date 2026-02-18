@@ -51,7 +51,7 @@ export function setupAuth(app: Express, storage: IStorage) {
       try {
         const user = await storage.getUserByUsername(username);
         if (!user || !(await comparePasswords(password, user.password))) {
-          return done(null, false, { message: "Invalid username or password" });
+          return done(null, false, { message: "Nom d'utilisateur ou mot de passe invalide" });
         }
         return done(null, user);
       } catch (err) {
@@ -78,7 +78,7 @@ export function setupAuth(app: Express, storage: IStorage) {
     try {
       const existingUser = await storage.getUserByUsername(req.body.username);
       if (existingUser) {
-        return res.status(400).json({ message: "Username already exists" });
+        return res.status(400).json({ message: "Le nom d'utilisateur existe déjà" });
       }
 
       const hashedPassword = await hashPassword(req.body.password);
@@ -103,7 +103,7 @@ export function setupAuth(app: Express, storage: IStorage) {
   app.post("/api/login", (req, res, next) => {
     passport.authenticate("local", (err: any, user: User, info: any) => {
       if (err) return next(err);
-      if (!user) return res.status(401).json({ message: info?.message || "Authentication failed" });
+      if (!user) return res.status(401).json({ message: info?.message || "Échec de l'authentification" });
       req.login(user, (err) => {
         if (err) return next(err);
         return res.status(200).json(user);
